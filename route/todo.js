@@ -1,13 +1,34 @@
+require('dotenv').config();
 const express = require("express");
 const jsonWebToken = require("jsonwebtoken");
-const todoRouter = express.Router();
-const {todoModel} = require("../db.js");
-require('dotenv').config();
-const jwt_secret = process.env.JWT_SECRET;
 const z = require('zod');
+const {todoModel, userModel} = require("../db.js");
+const jwt_secret = process.env.JWT_SECRET;
+const todoRouter = express.Router();
+
+//middleware
+
+function authentication(req,res,next){
+    const token = req.headers.token;
+    if(!token){
+        return res.status(401).json({
+            message:"token missing"
+        })
+    }
+    try{
+        const decodeInfo = jsonWebToken.verify(token, jwt_secret);
+        req.id = decodeInfo.id;
+        next();
+    }catch(e){
+        console.error(e);
+        return res.status(403).json({ message: "authentication failed! please signin" });
+    }
+}
+
+//endpoints
 
 todoRouter.post('/post-todo',authentication,async (req,res)=>{
-    const id = req.body.id;
+    const id = req.id;
     const todo = req.body.todo;
     const isComplete = false;
 
@@ -29,35 +50,69 @@ todoRouter.post('/post-todo',authentication,async (req,res)=>{
     }
 });
 
-todoRouter.get('/get-todo',authentication,(req,res)=>{
-    
-})
-
-todoRouter.put('/put-todo',authentication,(req,res)=>{
-    
-})
-
-todoRouter.delete('/delete-todo',authentication,(req,res)=>{
-    
-})
-
-
-function authentication(req,res,next){
-    const token = req.headers.token;
-    if(!token){
-        return res.status(401).json({
-            message:"token missing"
-        })
-    }
+todoRouter.get('/get-todo',authentication,async (req,res)=>{
+    const id = req.id;
+    const todoObj = {};
     try{
-        const decodeInfo = jsonWebToken.verify(token, jwt_secret);
-        req.body.id = decodeInfo.id;
-        next();
-    }catch(e){
-        console.error(e);
-        return res.status(403).json({ message: "authentication failed! please signin" });
+        const todos = await todoModel.find({id:id});
+        if(!todos){
+            return res.status(404).json({message:"todo not found"});
+        }
+        console.log(todos)
+        res.status(200).json({todos:todos});
+
     }
-}
+    catch(e){
+        console.error(e);
+        return res.status(500).json({message:"internal server error"})
+    }
+
+})
+
+todoRouter.put('/put-todo',authentication,async(req,res)=>{
+    try{
+        const id = req.id;
+        const todo = await todoModel.findOne({id:id});
+        const todoStatus = todo.isComplete;
+        const updatedTodo = await todoModel.findOneAndUpdate({id:id},{$set:{isComplete : !todoStatus}},{new:true});
+
+        return res.status(200).json({
+            message:"todo is updated sucessfully",
+            updatedTodo:updatedTodo
+        });
+    }
+    catch(e){
+        console.error(e);
+        res.status(500).json({message:"internal server error"})
+    }
+
+})
+
+todoRouter.delete('/delete-todo', authentication, async (req, res) => {
+ try {
+        const userId = req.id;
+        const todoId = req.headers.todoid; // Read specific todo identifier from headers
+
+        if (!todoId) {
+            return res.status(400).json({ message: "Todo ID header missing" });
+        }
+
+        const deletedTodo = await todoModel.findOneAndDelete({ _id: todoId, id: userId });
+
+        if (!deletedTodo) {
+            return res.status(404).json({ message: "todo not found or unauthorized" });
+        }
+
+        return res.status(200).json({ 
+            message: "Todo deleted successfully", 
+            todo: deletedTodo 
+        });
+
+    } catch (e) {
+        console.error(e);
+        return res.status(500).json({ message: "internal server error" });
+    }
+});
 
 module.exports={
     todoRouter:todoRouter
