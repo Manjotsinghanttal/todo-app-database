@@ -1,12 +1,39 @@
 const express = require("express");
-const app = express();
-const {userRouter} = require("./route/user.js")
-const {todoRouter} = require("./route/todo.js")
+const mongoose = require("mongoose");
 
+// Load environment variables safely
+require("dotenv").config();
+
+const { userRouter } = require("./route/user.js");
+const { todoRouter } = require("./route/todo.js");
+
+const app = express();
+const PORT = process.env.PORT || 3000; // Use environment variable or default to 3000
+
+//body parse middleware
 app.use(express.json());
 
-//routehandlers
-app.use('api/v1/user',userRouter);
-app.use('api/v1/todo',todoRouter);
+// Route handlers
+app.use('/api/v1/user', userRouter);
+app.use('/api/v1/todo', todoRouter);
 
-app.listen(3000);
+// Database and server entry point
+async function main() {
+    try {
+        if (!process.env.MONGO_URL) {
+            throw new Error("MONGO_URL is not defined in your .env file");
+        }
+
+        await mongoose.connect(process.env.MONGO_URL);
+        console.log('Successfully connected to MongoDB.');
+
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error('Failed to start the application:', error.message);
+        process.exit(1); // Stop the process if it can't connect to the DB
+    }
+}
+
+main();

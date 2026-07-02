@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const { stringify } = require("node:querystring");
 const schema = mongoose.Schema;
 
 //userSchema
@@ -14,7 +13,7 @@ const userSchema = new schema({
 const todoSchema = new schema({
     id:schema.Types.ObjectId,
     todo:String,
-    completeFlag:Boolean
+    isComplete:Boolean
 })
 
 const userModel = mongoose.model("user",userSchema);
