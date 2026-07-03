@@ -17,6 +17,9 @@ function authentication(req,res,next){
     }
     try{
         const decodeInfo = jsonWebToken.verify(token, jwt_secret);
+        if(!decodeInfo){
+            return;
+        }
         req.id = decodeInfo.id;
         next();
     }catch(e){

@@ -31,8 +31,9 @@ async function main() {
         await mongoose.connect(process.env.MONGO_URL);
         console.log('Successfully connected to MongoDB.');
 
-        app.listen(PORT, () => {
-            console.log(`Server is running on port ${PORT}`);
+        app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Server is running locally at http://localhost:${PORT}`);
+        console.log(`Server is accessible on your Wi-Fi at http://192.168.31.223:${PORT}`);
         });
     } catch (error) {
         console.error('Failed to start the application:', error.message);

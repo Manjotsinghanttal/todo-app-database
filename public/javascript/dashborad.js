@@ -1,3 +1,7 @@
+// CONFIGURATION: Toggle these lines based on where you are testing
+const API_BASE_URL = 'http://192.168.31.223:3000'; // Active: Use this for mobile phone testing
+// const API_BASE_URL = 'http://localhost:3000';      // Commented out: Use this for local PC-only work
+
 (async ()=>{
     showTodo()
 })();
@@ -45,7 +49,7 @@ document.querySelector('#logout-btn').addEventListener('click', () => {
 //functions
 
 async function addTodo(todoInput) {
-    const response = await fetch('http://localhost:3000/api/v1/todo/post-todo',{
+    const response = await fetch(`${API_BASE_URL}/api/v1/todo/post-todo`,{
         method:"POST",
         headers:{
             "Content-Type":"application/json",
@@ -63,7 +67,7 @@ async function addTodo(todoInput) {
 
 async function showTodo(){
     let htmlContent='';
-    const response = await fetch("http://localhost:3000/api/v1/todo/get-todo",{
+    const response = await fetch(`${API_BASE_URL}/api/v1/todo/get-todo`,{
         "headers":{"token":localStorage.getItem('token')}
     });
     const todosobject  = await response.json();
@@ -85,7 +89,7 @@ async function showTodo(){
 
 async function putTodo(todoId) {
     try{
-        const response = await fetch('http://localhost:3000/api/v1/todo/put-todo',{
+        const response = await fetch(`${API_BASE_URL}/api/v1/todo/put-todo`,{
             method:"PUT",
             headers:{
                 "Content-Type":"application/json",
@@ -111,7 +115,7 @@ async function putTodo(todoId) {
 async function deleteTodo(todoId) {
     try{
 
-    const response = await fetch('http://localhost:3000/api/v1/todo/delete-todo',{
+    const response = await fetch(`${API_BASE_URL}/api/v1/todo/delete-todo`,{
         method:"DELETE",
         headers:{
             "Content-Type":"application/json",
@@ -132,9 +136,3 @@ async function deleteTodo(todoId) {
         return;
     }
 }
-
-
-
-
-
-

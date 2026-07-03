@@ -1,3 +1,8 @@
+// CONFIGURATION: Toggle these lines based on where you are testing
+const API_BASE_URL = 'http://192.168.31.223:3000'; // Active: Use this for mobile phone testing
+// const API_BASE_URL = 'http://localhost:3000';      // Commented out: Use this for local PC-only work
+
+
 // DOM Element Selectors
 const signinView = document.getElementById('signin-view');
 const signupView = document.getElementById('signup-view');
@@ -60,7 +65,7 @@ signinForm.addEventListener('submit', async (e) => {
   }
 
   try {
-    const response = await fetch('http://localhost:3000/api/v1/user/signin', {
+    const response = await fetch(`${API_BASE_URL}/api/v1/user/signin`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password })
@@ -68,7 +73,7 @@ signinForm.addEventListener('submit', async (e) => {
 
     const data = await response.json();
 
-    if (response.ok) {
+    if (response.ok && data.token) {
       console.log('Signin Successful:', data);
       
       // Save your auth token (JWT) to access protected todo pages
@@ -76,9 +81,8 @@ signinForm.addEventListener('submit', async (e) => {
         localStorage.setItem('token', data.token);
       }
 
-      alert('Logged in successfully!');
       // Redirect to your main todo app dashboard page
-      window.location.href = './dashboard/index.html'; 
+      window.location.href = './dashboard.html'; 
     } else {
       // Handles invalid credentials or non-existent users
       alert(data.message || 'Invalid email or password.');
@@ -125,7 +129,7 @@ signupForm.addEventListener('submit', async (e) => {
   }
 
   try {
-    const response = await fetch('http://localhost:3000/api/v1/user/signup', {
+    const response = await fetch(`${API_BASE_URL}/api/v1/user/signup`, {
       method: "POST", 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -140,9 +144,6 @@ signupForm.addEventListener('submit', async (e) => {
 
     if (response.ok) {
       console.log('Signup Successful:', data);
-      alert('Registration complete! Redirecting to login...');
-    
-      
         signupView.classList.add('hidden');    // Hide the Sign-Up form
         signinView.classList.remove('hidden'); // Show the Sign-In form
         signupForm.reset();                    // Clear the signup inputs
