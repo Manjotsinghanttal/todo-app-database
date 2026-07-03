@@ -1,0 +1,242 @@
+/* --- Global Styles & Modern CSS Reset --- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+/* --- Premium Workspace Container --- */
+.app-container {
+    width: 100%;
+    max-width: 500px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Clean Minimalist Header Row --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.header .middel {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #1a202c;
+    width: 100%;
+    text-align: center;
+}
+
+/* --- Premium Logout Button Layout --- */
+.logout-btn {
+    background-color: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border-color: #fca5a5;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.08);
+}
+
+.logout-btn:active {
+    transform: scale(0.97);
+}
+/* --- Interactive Input Field Section --- */
+.input-boxs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.input-boxs h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #718096;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Input Row Layout */
+.input-boxs-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+#inputbox-todo {
+    flex: 1;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 15px;
+    color: #2d3748;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+#inputbox-todo:focus {
+    border-color: #4f46e5;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* Add Task Button Accent */
+.addtodo-btn {
+    background-color: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.addtodo-btn:hover {
+    background-color: #4338ca;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+}
+
+.addtodo-btn:active {
+    transform: translateY(0);
+}
+
+/* --- Dynamic Scrollable Todo List Target --- */
+#checkedAllTodos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Custom Scrollbar Panel Utility styling */
+#checkedAllTodos::-webkit-scrollbar {
+    width: 6px;
+}
+#checkedAllTodos::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 3px;
+}
+
+/* --- Card Styles for Individual Items --- */
+.user-todos {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    font-size: 15px;
+    color: #334155;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.user-todos:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    transform: scale(1.01);
+}
+
+/* Checkbox Accent overrides */
+.user-todos input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    margin-right: 14px;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    transition: all 0.15s ease;
+}
+
+.user-todos input[type="checkbox"]::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+    background-color: white;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.user-todos input[type="checkbox"]:checked {
+    background-color: #10b981;
+    border-color: #10b981;
+}
+
+.user-todos input[type="checkbox"]:checked::before {
+    transform: scale(1);
+}
+
+/* Strikes out task labels upon completion */
+.user-todos input[type="checkbox"]:checked + span {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+/* --- Sleek Minimalist Danger Button Layout --- */
+.tododelete-btn {
+    margin-left: auto;
+    background-color: transparent;
+    color: #ef4444;
+    border: 1px solid transparent;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.user-todos:hover .tododelete-btn {
+    background-color: #fee2e2;
+}
+
+.tododelete-btn:hover {
+    background-color: #ef4444 !important;
+    color: #ffffff;
+}
+
+/* Subtle Entry Animation rule */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
