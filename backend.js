@@ -1,14 +1,18 @@
-const express = require("express");
-const mongoose = require("mongoose");
-
 // Load environment variables safely
 require("dotenv").config();
+
+const express = require("express");
+const app = express();
+const mongoose = require("mongoose");
+const cors = require("cors")
+
 
 const { userRouter } = require("./route/user.js");
 const { todoRouter } = require("./route/todo.js");
 
-const app = express();
-const PORT = process.env.PORT || 3000; // Use environment variable or default to 3000
+//middleware
+app.use(cors({ allowedHeaders: ['Content-Type', 'token', 'todoid'] }));
+const PORT = process.env.PORT;
 
 //body parse middleware
 app.use(express.json());
