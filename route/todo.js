@@ -71,10 +71,15 @@ todoRouter.get('/get-todo',authentication,async (req,res)=>{
 
 todoRouter.put('/put-todo',authentication,async(req,res)=>{
     try{
-        const id = req.id;
-        const todo = await todoModel.findOne({id:id});
+        const userId = req.id;
+        const todoId = req.headers.todoid;
+        const todo = await todoModel.findOne({_id:todoId,id:userId});
         const todoStatus = todo.isComplete;
-        const updatedTodo = await todoModel.findOneAndUpdate({id:id},{$set:{isComplete : !todoStatus}},{new:true});
+            const updatedTodo = await todoModel.findOneAndUpdate(
+            { _id: todoId, id: userId }, 
+            { $set: { isComplete: !todoStatus } }, 
+            { returnDocument: 'after' } 
+        );
 
         return res.status(200).json({
             message:"todo is updated sucessfully",
